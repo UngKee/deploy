@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Portal | Sakata</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background-color: #0f172a;
+            background-image: radial-gradient(at 0% 0%, rgba(30, 64, 175, 0.3) 0, transparent 50%), 
+                              radial-gradient(at 50% 0%, rgba(76, 29, 149, 0.3) 0, transparent 50%);
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 50;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        .modal.active { display: flex; }
+    </style>
+</head>
+<body class="text-white flex items-center justify-center p-6">
+
+    <div class="max-w-md w-full glass rounded-[2.5rem] p-8 shadow-2xl">
+        <div class="text-center mb-10">
+            <h1 class="text-3xl font-black tracking-tighter bg-gradient-to-r from-blue-400 to-emerald-400 bg-clip-text text-transparent italic">
+                APONG PAYMENT
+            </h1>
+            <p class="text-gray-400 text-[10px] tracking-[0.4em] uppercase mt-2 font-bold">Transaksi Lebih Simple Dan Cepat</p>
+        </div>
+
+        <div class="space-y-4">
+            
+            <div onclick="openModal('DANA', '081545820428', 'Atas Nama: RINA')" class="group flex items-center p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-blue-500/20 hover:border-blue-500/50 transition-all cursor-pointer">
+                <div class="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-blue-500/20 group-hover:scale-110 transition">
+                    <i class="fas fa-wallet text-white text-xl"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg">DANA</h3>
+                    <p class="text-gray-500 text-xs font-medium">Klik untuk salin nomor</p>
+                </div>
+                <i class="fas fa-arrow-right text-gray-700 group-hover:text-blue-400 transition"></i>
+            </div>
+
+            <div onclick="openModal('GOPAY', '081545820428', 'Atas Nama: APONG')" class="group flex items-center p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-green-500/20 hover:border-green-500/50 transition-all cursor-pointer">
+                <div class="w-12 h-12 bg-green-500 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-green-500/20 group-hover:scale-110 transition">
+                    <i class="fas fa-mobile-screen text-white text-xl"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg">GOPAY</h3>
+                    <p class="text-gray-500 text-xs font-medium">Klik untuk salin nomor</p>
+                </div>
+                <i class="fas fa-arrow-right text-gray-700 group-hover:text-green-400 transition"></i>
+            </div>
+
+            <div onclick="openModal('QRIS', 'https://files.catbox.moe/23upqv.jpg', 'Scan Barcode QRIS')" class="group flex items-center p-4 bg-white/5 rounded-2xl border border-white/5 hover:bg-pink-500/20 hover:border-pink-500/50 transition-all cursor-pointer">
+                <div class="w-12 h-12 bg-pink-500 rounded-xl flex items-center justify-center mr-4 shadow-lg shadow-pink-500/20 group-hover:scale-110 transition">
+                    <i class="fas fa-qrcode text-white text-xl"></i>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-bold text-lg italic uppercase">QRIS</h3>
+                    <p class="text-gray-500 text-xs font-medium">Klik untuk tampilkan barcode</p>
+                </div>
+                <i class="fas fa-expand text-gray-700 group-hover:text-pink-400 transition"></i>
+            </div>
+
+        </div>
+        
+        <div class="mt-10 grid grid-cols-2 gap-4">
+            <a href="https://t.me/ApongSkt" target="_blank" class="flex items-center justify-center gap-2 bg-gradient-to-br from-sky-500 to-sky-600 p-4 rounded-[1.2rem] font-bold text-sm shadow-lg shadow-sky-500/20 hover:brightness-110 transition active:scale-95">
+                <i class="fab fa-telegram-plane"></i> CONTACT TELEGRAM
+            </a>
+            <a href="https://t.me/ApongTamvan" target="_blank" class="flex items-center justify-center gap-2 bg-white/5 border border-white/10 p-4 rounded-[1.2rem] font-bold text-sm hover:bg-white/10 transition active:scale-95">
+                <i class="fas fa-bullhorn"></i> CHANNEL TELEGRAM
+            </a>
+        </div>
+    </div>
+
+    <div id="paymentModal" class="modal p-6" onclick="closeModal()">
+        <div class="glass max-w-sm w-full p-8 rounded-[2.5rem] text-center shadow-2xl relative" onclick="event.stopPropagation()">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-gray-500 hover:text-white">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+
+            <h2 id="modalTitle" class="text-3xl font-black mb-1 italic tracking-tight uppercase">TITLE</h2>
+            <p id="modalLabel" class="text-blue-400 text-[10px] tracking-widest uppercase font-bold mb-6">LABEL</p>
+            
+            <div id="modalContent" class="bg-black/40 p-5 rounded-2xl break-all border border-white/5">
+                </div>
+
+            <p class="mt-6 text-gray-500 text-[10px]">Klik di luar kotak untuk kembali</p>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title, detail, label) {
+            const modal = document.getElementById('paymentModal');
+            const mTitle = document.getElementById('modalTitle');
+            const mLabel = document.getElementById('modalLabel');
+            const mContent = document.getElementById('modalContent');
+
+            mTitle.innerText = title;
+            mLabel.innerText = label;
+
+            if (title === 'QRIS') {
+                mContent.innerHTML = `<img src="${detail}" alt="QRIS QR" class="w-full rounded-xl shadow-inner mx-auto mb-2 border-2 border-white/20">`;
+            } else {
+                mContent.innerHTML = `<span class="text-2xl font-mono font-black tracking-widest text-white">${detail}</span>`;
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').classList.remove('active');
+        }
+    </script>
+</body>
+</html>
